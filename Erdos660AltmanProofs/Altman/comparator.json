@@ -1,0 +1,13 @@
+{
+  "challenge_module": "Erdos660AltmanProofs.Altman.Challenge",
+  "solution_module": "Erdos660AltmanProofs.Altman.Solution",
+  "theorem_names": [
+    "Erdos660.erdos_660.variants.altman_planar"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": true
+}

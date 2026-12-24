@@ -1,0 +1,135 @@
+version: "v0.4"
+
+project:
+  name: "Erdős Problem 660 (planar variant): Altman's n/2 distinct distances bound"
+  description: >-
+    Every set P of n convex-independent points in ℝ² that affinely spans ℝ² (equivalently,
+    the n ≥ 3 vertices of a strictly convex planar n-gon) determines at least ⌊n / 2⌋ distinct
+    pairwise Euclidean distances. This formalization proves `Erdos660.erdos_660.variants.altman_planar`
+    in Lean 4 via a modular elementary geometry pipeline: (1) a purely algebraic cross-product
+    cyclic ordering around the lexicographically leftmost-bottommost vertex (`ConvexOrder.lean`),
+    (2) strict convex quadrilateral diagonal inequalities, ray-order unoriented angle additivity,
+    side-angle monotonicity, and 3-point/4-point chord merge inequalities on one side of a
+    polygon diameter (`ChordGeometry.lean`), and (3) Altman's (1972) strictly increasing
+    minimum-span chord length chain with antipodal diameter switching (`AltmanCore.lean`).
+  authors:
+    - "Inaccessible-Aleph"
+  responsible_maintainers:
+    - "Inaccessible-Aleph"
+  license: "Apache-2.0"
+
+sources:
+  - title: "Erdős Problem 660"
+    authors:
+      - "Thomas Bloom"
+    id: "https://www.erdosproblems.com/660"
+    type: "web discussion"
+    location: "Problem 660"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Catalogs Erdős Problem 660 on convex polyhedra in ℝ³ and cites Altman's planar theorem
+      (at least ⌊n / 2⌋ distinct distances for convex n-gons in ℝ²).
+  - title: "On a problem of P. Erdős"
+    authors:
+      - "E. Altman"
+    id: "Amer. Math. Monthly 70 (1963), 148-157"
+    type: "paper"
+    location: "Main Theorem"
+    relationship: "formalizes"
+    author_endorsement: "not-contacted"
+    note: >-
+      Original resolution proving that every convex n-gon in ℝ² determines at least ⌊n / 2⌋
+      distinct pairwise distances.
+  - title: "Some theorems on convex polygons"
+    authors:
+      - "E. Altman"
+    id: "Canad. Math. Bull. 15 (3) (1972), 329-340"
+    type: "paper"
+    location: "Theorems 2 and 3"
+    relationship: "formalizes"
+    author_endorsement: "not-contacted"
+    note: >-
+      Follow-up proof via chords on one side of a maximal diagonal (diameter), which inspires
+      the chord-merge monotonicity argument formalized here.
+
+related_formalizations:
+  - title: "Formal Conjectures: FormalConjectures/ErdosProblems/660.lean"
+    authors:
+      - "The Formal Conjectures Authors"
+    id: "https://github.com/google-deepmind/formal-conjectures/blob/e1528c85e79cbeb98f16943eeef9079c068c79e7/FormalConjectures/ErdosProblems/660.lean"
+    relationship: "builds-on"
+    note: >-
+      The Challenge copies `ℝ²` (from `FormalConjecturesForMathlib/Geometry/2d.lean`),
+      `distanceSet` and `distinctDistances` (from `FormalConjecturesForMathlib/Geometry/Metric.lean`),
+      and `Erdos660.erdos_660.variants.altman_planar` verbatim from commit e1528c85.
+      The upstream declaration is `sorry` at that commit.
+
+classification:
+  arxiv:
+    - "math.MG"
+    - "math.CO"
+  msc2020:
+    - "52C10"
+    - "51M16"
+
+status:
+  scope: >-
+    Proves `Erdos660.erdos_660.variants.altman_planar` for all `n : ℕ` and `P : Finset ℝ²`
+    satisfying `P.card = n`, `ConvexIndependent ℝ ((↑) : ↥(P : Set ℝ²) → ℝ²)`, and
+    `affineSpan ℝ (P : Set ℝ²) = ⊤`.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+  main_results:
+    - declaration: "Erdos660.erdos_660.variants.altman_planar"
+      file: "Erdos660AltmanProofs/Altman/Solution.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Classical.choice"
+        - "Quot.sound"
+      comparator_config: "Erdos660AltmanProofs/Altman/comparator.json"
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "Gemini"
+      framework: "Antigravity"
+      tool_setup: >-
+        Multi-module proof architecture, literature alignment, Mathlib v4.36.0 API verification,
+        Lean 4 formalization, and red-team audit carried out with Antigravity under strict Lean 4
+        compiler verification, directed and reviewed by Inaccessible-Aleph.
+  spend_usd: "not available"
+  notes: >-
+    AI assistance was material. The mathematics is credited to E. Altman (1963, 1972).
+
+fidelity:
+  divergences: >-
+    None. The Challenge copies `ℝ²`, `distanceSet`, `distinctDistances`, and
+    `Erdos660.erdos_660.variants.altman_planar` verbatim from `FormalConjectures/ErdosProblems/660.lean`
+    and its Geometry/2d.lean and Geometry/Metric.lean dependencies; only `FormalConjecturesUtil`
+    imports, attributes, and unrelated declarations are omitted.
+
+review:
+  status: "self-assessed"
+  reviewers: []
+  notes: >-
+    Verified with Lean v4.36.0 (`-Dwarn.sorry=true -DwarningAsError=true -Dpp.unicode.fun=true
+    -DautoImplicit=false -DrelaxedAutoImplicit=false`), `#print axioms`, and kernel
+    definitional-equality check against the upstream Formal Conjectures statement.
+    No independent human peer review is claimed.
+
+alignment:
+  namespace: "Erdos660"
+  statements:
+    - source: >-
+        E. Altman (1963, 1972): every convex n-gon in ℝ² determines at least ⌊n / 2⌋ distinct
+        pairwise distances.
+      lean: "Erdos660.erdos_660.variants.altman_planar"
+      module: "Erdos660AltmanProofs.Altman.Solution"
+      status: "proved"
